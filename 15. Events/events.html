@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Events</title>
+</head>
+
+<body style="background-color: #414141; color: aliceblue;">
+    <h2>Images:</h2>
+    <div>
+        <ul id="images">
+            <li><img width="200px" id="photoshop"
+                    src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt="photoshop"></li>
+            <li><img width="200px" id="japan"
+                    src="https://images.pexels.com/photos/3532553/pexels-photo-3532553.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt=""></li>
+            <li><img width="200px" id="river"
+                    src="https://images.pexels.com/photos/3532551/pexels-photo-3532551.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt=""></li>
+            <li><img width="200px" id="owl"
+                    src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt=""></li>
+            <li><img width="200px" id="prayer"
+                    src="https://images.pexels.com/photos/2522671/pexels-photo-2522671.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt=""></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+    </div>
+</body>
+<script>
+    // ==========================================
+    // Topic: Event Types (Ways to Add Events)
+    // ==========================================
+
+    // 1. Inline Event Handler (not recommended - mixes HTML & JS)
+    // <button onclick="alert('Clicked!')">Click Me</button>
+
+    // 2. DOM Property (works, but limited - only one event handler at a time)
+    // document.getElementById('owl').onclick = function () {
+    //     alert("Clicked on owl");
+    // }
+
+    // 3. addEventListener (recommended - supports multiple handlers and better control)
+    // document.getElementById('owl').addEventListener('click', function () {
+    //     alert('Clicked on owl');
+    // }, false);
+
+
+    // ==========================================
+    // Topic: Event Object (e)
+    // ==========================================
+
+    // document.getElementById('owl').addEventListener('click', function(e) {
+    //         console.log(e);
+
+    //         // 'e' is the event object and contains useful properties such as:
+    //         // - e.type, e.timestamp
+    //         // - e.target, e.currentTarget, e.srcElement, e.toElement
+    //         // - e.preventDefault(), e.stopPropagation()
+    //         // - e.clientX, e.clientY, e.screenX, e.screenY
+    //         // - e.altKey, e.ctrlKey, e.shiftKey, e.keyCode
+    // }, false);
+
+
+    // ==========================================
+    // Topic: Event Propagation - Bubbling
+    // ==========================================
+
+    // Bubbling = from child to parent (default behavior when third parameter is false)
+
+    // document.getElementById('images').addEventListener('click', function (e) {
+    //     console.log('Clicked inside the UL');
+
+    //     // Output if we click anywhere in UL:
+    //     //     Clicked inside the UL
+    // }, false);
+
+
+    // document.getElementById('owl').addEventListener('click', function (e) {
+    //     console.log('owl clicked');
+
+    //     // Explanation:
+    //     // - When you click on the 'owl' element:
+    //     //   Output:
+    //     //     owl clicked
+    //     //     clicked inside the UL
+    //     //
+    //     // - If you click anywhere else inside the UL (but not on 'owl'):
+    //     //   Output:
+    //     //     clicked inside the UL
+    //     //
+    //     // This demonstrates **event bubbling**:
+    //     // The event starts from the clicked element and bubbles up to its ancestors i.e. propagated from bottom to top.
+    // }, false);
+
+
+
+    // ==========================================
+    // Topic: Event Propagation - Capturing
+    // ==========================================
+
+    // Capturing = from parent to child (when third parameter is true)
+    
+    // document.getElementById('images').addEventListener('click', function (e) {
+    //     console.log('Clicked inside the UL');
+
+    //     // Output if we click anywhere in UL:
+    //     //     Clicked inside the UL
+    // }, true);
+
+    // document.getElementById('owl').addEventListener('click', function (e) {
+    //     console.log('Owl clicked');
+
+    //     // Explanation:
+    //     // - If you click on 'owl':
+    //     //   Output:
+    //     //     clicked inside the UL
+    //     //     Owl clicked
+    //     //
+    //     // - If you click anywhere else in the UL except 'owl':
+    //     //   Output:
+    //     //     clicked inside the UL
+    //     //
+    //     // This demonstrates **event capturing**:
+    //     // The event starts from the outermost ancestor and is captured down to the target element,
+    //     // i.e., it propagates from top to bottom through the DOM hierarchy before reaching the target.
+    // }, false);       
+
+
+
+    // ==========================================
+    // Topic: stopPropagation (Prevent Bubbling)
+    // ==========================================
+
+    // document.getElementById('images').addEventListener('click', function (e) {
+    //     console.log('Clicked inside the UL');
+    // }, false);
+
+    // document.getElementById('owl').addEventListener('click', function (e) {
+    //     console.log('Owl clicked');
+    //     e.stopPropagation(); // stops the event from bubbling up to UL
+    // }, false);
+
+
+
+    // ==========================================
+    // Topic: preventDefault (Stop Default Behavior)
+    // ==========================================
+
+    // document.getElementById('google').addEventListener('click', function (e) {
+    //     e.preventDefault(); // prevents navigation to Google.com
+    //     console.log('Google link clicked');
+    // });
+
+
+    // ==========================================
+    // Topic: Event Delegation & Removing Elements
+    // ==========================================
+
+    // document.querySelector('#images').addEventListener('click', function (e) {
+    //     console.log(e);
+    //     console.log(e.target);         // The actual element that was clicked
+    //     console.log(e.target.parentNode); // The parent of the clicked element
+    //     console.log(e.target.tagName); // It gives the tagName of target -> 'IMG', 'LI', etc.
+
+    //     // now to remove it:
+    //     let removeIt = e.target.parentNode;
+
+    //     // way-1:
+    //     // removeIt.remove();
+
+    //     // way-2:
+    //     // removeIt.parentNode.removeChild(removeIt);
+
+
+    //     // If you click on 'google' then the complete 'ul' will be removed, so to remove only images:
+    //     // Use tagName to filter only <img> clicks
+    //     if (e.target.tagName === 'IMG') {
+    //         removeIt.remove(); // Removes the <li> containing the image
+    //     }
+    //     // Notes:
+    //     // - This ensures that clicking the Google link doesn't remove the entire <ul>
+    //     // - Also demonstrates event delegation (handling all child <li> events from parent <ul>)
+    // });
+</script>
+
+</html>
